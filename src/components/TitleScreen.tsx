@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Disc3, GitBranch, Music, Play, Sparkles, Trophy } from 'lucide-react';
+import { Disc3, GitBranch, Music, Play, Sparkles, Trophy, Volume2, VolumeX } from 'lucide-react';
 import { ENDINGS } from '../data/endings';
 import { SONGS } from '../data/songs';
+import { audioEngine } from '../engine/audioSynth';
 import { getAssetUrl } from '../engine/assetUrls';
 import { MetaProgress } from '../types/game';
 
@@ -27,6 +28,22 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
   const totalSongs = Object.keys(SONGS).length;
   const ngPlusBonus = Math.min(18, meta.unlockedEndings.length * 3);
   const [useNgPlus, setUseNgPlus] = useState(ngPlusBonus > 0);
+  const [audioUnlocked, setAudioUnlocked] = useState(() => audioEngine.isUnlocked());
+  const [audioMuted, setAudioMuted] = useState(() => audioEngine.getMuted());
+
+  useEffect(() => {
+    return audioEngine.subscribe(() => {
+      setAudioUnlocked(audioEngine.isUnlocked());
+      setAudioMuted(audioEngine.getMuted());
+    });
+  }, []);
+
+  const handleEnableSound = () => {
+    audioEngine.setMuted(false);
+    audioEngine.unlockFromGesture();
+    audioEngine.setPhaseBgm('TITLE');
+    audioEngine.playTrainDing();
+  };
 
   return (
     <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-zinc-950 px-4 py-10">
@@ -56,6 +73,29 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
           <Sparkles className="h-3.5 w-3.5" />
           平行世界音乐养成 · 互动剧情树单机版
         </span>
+
+        <button
+          type="button"
+          onClick={handleEnableSound}
+          className={`mb-4 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold transition active:scale-95 ${
+            audioUnlocked && !audioMuted
+              ? 'border-emerald-500/45 bg-emerald-500/15 text-emerald-200'
+              : 'border-amber-400/60 bg-amber-500/20 text-amber-100 shadow-md shadow-amber-500/10 animate-pulse'
+          }`}
+        >
+          {audioMuted ? (
+            <VolumeX className="h-3.5 w-3.5 text-rose-300" />
+          ) : (
+            <Volume2 className="h-3.5 w-3.5 text-amber-300" />
+          )}
+          <span>
+            {audioMuted
+              ? '🔇 已静音 · 点此恢复音乐与音效'
+              : audioUnlocked
+                ? '🎵 背景音乐已开启（支持手机外放）'
+                : '🔊 点此开启琴房背景音乐（手机端若无声请调高媒体音量）'}
+          </span>
+        </button>
 
         <h1 className="bg-gradient-to-r from-amber-100 via-amber-300 to-yellow-500 bg-clip-text text-4xl font-black tracking-tight text-transparent sm:text-5xl">
           平行回响：华语金曲降维录

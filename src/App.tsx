@@ -55,6 +55,12 @@ export default function App() {
     }
   }, [run]);
 
+  useEffect(() => {
+    if (run.phase !== 'LIVE_STAGE' && !showLibrary) {
+      audioEngine.setPhaseBgm(run.phase);
+    }
+  }, [run.phase, showLibrary]);
+
   const enterEnding = useCallback(
     (state: GameRunState, endingId: string) => {
       audioEngine.stopPerformance();
@@ -95,6 +101,7 @@ export default function App() {
   );
 
   const handleStartNew = (ngPlusBonus: number) => {
+    audioEngine.unlockFromGesture();
     audioEngine.playClick();
     const initial = createInitialRunState(ngPlusBonus);
     const withLog: GameRunState = {
@@ -110,6 +117,7 @@ export default function App() {
 
   const handleContinue = () => {
     if (!savedRun) return;
+    audioEngine.unlockFromGesture();
     audioEngine.playClick();
     setRun(savedRun);
   };
@@ -212,7 +220,12 @@ export default function App() {
   };
 
   const handleSelectSong = (songId: string) => {
+    audioEngine.unlockFromGesture();
     const next = resolveSongSelection(run, songId);
+    const song = SONGS[songId];
+    if (song) {
+      audioEngine.playSongPerformance(song, next.stats, !next.activeSongPassed);
+    }
     setRun(next);
     setMeta((prev) => ({
       ...prev,

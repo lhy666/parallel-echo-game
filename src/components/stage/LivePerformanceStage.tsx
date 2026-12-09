@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ChevronRight, Disc3, Flame, Music2, Radio, Sparkles } from 'lucide-react';
+import { ChevronRight, Disc3, Flame, Music2, Radio, RotateCw, Sparkles } from 'lucide-react';
 import { SONGS } from '../../data/songs';
 import { audioEngine } from '../../engine/audioSynth';
 import { getAssetUrl } from '../../engine/assetUrls';
@@ -28,7 +28,9 @@ export const LivePerformanceStage: React.FC<LivePerformanceStageProps> = ({
   useEffect(() => {
     setBeatIdx(0);
     if (!song) return;
-    audioEngine.playSongPerformance(song, run.stats, !passed);
+    if (!audioEngine.isPlayingSongKey(song.id, run.stats, !passed)) {
+      audioEngine.playSongPerformance(song, run.stats, !passed);
+    }
     return () => {
       audioEngine.stopPerformance();
     };
@@ -83,8 +85,16 @@ export const LivePerformanceStage: React.FC<LivePerformanceStageProps> = ({
                   <span className="text-xs text-zinc-400">
                     {hasCustomMp3
                       ? '🎧 本地真曲原声播放中'
-                      : `🎹 WebAudio 分层合成（编曲 ${run.stats.arrangement} / 钢琴 ${run.stats.piano}）`}
+                      : `🎵 实况音频合成（编曲 ${run.stats.arrangement} / 钢琴 ${run.stats.piano}）`}
                   </span>
+                  <button
+                    type="button"
+                    onClick={() => audioEngine.playSongPerformance(song, run.stats, !passed)}
+                    className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-200 hover:bg-amber-500/30"
+                  >
+                    <RotateCw className="h-3 w-3" />
+                    重播本曲
+                  </button>
                 </div>
                 <h2 className="mt-1 text-2xl font-black text-amber-200">
                   {song.title}{' '}

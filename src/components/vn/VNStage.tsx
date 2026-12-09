@@ -114,7 +114,7 @@ export const VNStage: React.FC<VNStageProps> = ({
       {/* 16:9 Visual Novel Frame */}
       <div
         onClick={handleStageClick}
-        className="relative aspect-[16/10] w-full cursor-pointer overflow-hidden rounded-2xl border border-amber-500/25 bg-zinc-900 shadow-[0_20px_60px_rgba(0,0,0,0.75)] sm:aspect-[16/9]"
+        className="relative aspect-[16/10] min-h-[430px] w-full cursor-pointer overflow-hidden rounded-2xl border border-amber-500/25 bg-zinc-900 shadow-[0_20px_60px_rgba(0,0,0,0.75)] sm:min-h-0 sm:aspect-[16/9]"
       >
         {/* Background Layer with Smooth Crossfade */}
         <AnimatePresence mode="wait">
