@@ -47,7 +47,6 @@ class AudioEngine {
     el.style.display = 'none';
     el.preload = 'auto';
     el.loop = loop;
-    el.playsInline = true;
     el.setAttribute('playsinline', '');
     el.setAttribute('webkit-playsinline', 'true');
     if (document.body) {

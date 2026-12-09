@@ -58,7 +58,7 @@ describe('Mobile PCM WAV Synthesizer', () => {
     expect(metaBare.peak).toBeGreaterThan(8000);
     expect(metaFull.peak).toBeGreaterThan(8000);
     // Adding chords and bass changes the PCM waveform
-    expect(Buffer.from(bare).equals(Buffer.from(full))).toBe(false);
+    expect(bare.some((val, idx) => val !== full[idx])).toBe(true);
   });
 
   it('renders valid WAVs for all phase BGMs and all 5 SFX types', () => {
