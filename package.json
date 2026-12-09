@@ -1,0 +1,30 @@
+{
+  "name": "parallel-echo-game",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "build:single": "pnpm build && node scripts/build-single-html.mjs",
+    "deploy": "pnpm run build:single && touch dist/.nojekyll && git -C dist init -b gh-pages && git -C dist config user.name lhy666 && git -C dist config user.email 30484206+lhy666@users.noreply.github.com && git -C dist add -A && git -C dist commit -m 'chore: deploy GitHub Pages' && git -C dist push -f https://github.com/lhy666/parallel-echo-game.git gh-pages:gh-pages && rm -rf dist/.git",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "framer-motion": "^12.4.7",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.9",
+    "typescript": "~5.7.2",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.7"
+  }
+}
